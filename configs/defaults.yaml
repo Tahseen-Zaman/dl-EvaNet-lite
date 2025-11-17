@@ -1,0 +1,25 @@
+experiment_name: evanet_lite_flood
+
+data:
+  train_csv: "data/train.csv"      # columns: image_path, dem_path, mask_path
+  val_csv: "data/val.csv"
+  img_size: 256
+  num_workers: 4
+  batch_size: 4
+
+model:
+  name: evanet_lite
+  in_channels: 3       # RGB
+  dem_channels: 1
+  base_channels: 32
+  dem_mode: "gating"   # or "concat"
+
+train:
+  num_epochs: 50
+  lr: 1e-4
+  weight_decay: 1e-5
+  lambda_phys: 0.2
+  device: "cuda"       # or "cpu"
+  log_interval: 50
+  val_interval: 1
+  save_dir: "checkpoints"
